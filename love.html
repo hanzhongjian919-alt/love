@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#170b27">
+<meta name="description" content="有一份特别的心意，想送给特别的你。">
+<title>我喜欢你  ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 45%, #54204f 0%, transparent 48%),
+    linear-gradient(145deg, #090817, #1b0c2e 55%, #320e35);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  perspective: 1000px;
+  z-index: 1;
+  padding: 20px;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 25%, #fff 80%, transparent),
+    radial-gradient(2px 2px at 80% 20%, #ffc8e6 80%, transparent),
+    radial-gradient(1px 1px at 40% 70%, #fff 80%, transparent),
+    radial-gradient(2px 2px at 75% 80%, #ff9bcf 80%, transparent),
+    radial-gradient(1px 1px at 15% 85%, #fff 80%, transparent);
+  background-size: 250px 250px;
+  animation: starMove 25s linear infinite;
+}
+
+@keyframes starMove {
+  to { background-position: 250px 250px; }
+}
+
+.subtitle {
+  position: absolute;
+  top: 12%;
+  text-align: center;
+  color: #f5c3e2;
+  font-size: 14px;
+  letter-spacing: 6px;
+  opacity: .85;
+  text-shadow: 0 0 15px #ff68b7;
+}
+
+.heart-stage {
+  width: 230px;
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 800px;
+  cursor: pointer;
+  filter: drop-shadow(0 0 35px #ff278c88);
+}
+
+.heart-3d {
+  width: 130px;
+  height: 130px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.heart-shape {
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  top: 20px;
+  left: 15px;
+  background: linear-gradient(135deg, #ffb4dc 0%, #ff408c 38%, #d80056 75%, #8c003f 100%);
+  transform: rotate(-45deg);
+  border-radius: 12px;
+  box-shadow:
+    inset -10px -10px 22px #76002c88,
+    inset 8px 8px 18px #ffffff55,
+    0 0 30px #ff248b,
+    0 0 65px #ff248b88;
+}
+
+.heart-shape::before,
+.heart-shape::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: inherit;
+  box-shadow: inherit;
+}
+
+.heart-shape::before {
+  top: -50px;
+  left: 0;
+}
+
+.heart-shape::after {
+  top: 0;
+  left: 50px;
+}
+
+.heart-light {
+  position: absolute;
+  top: 15px;
+  left: 35px;
+  width: 30px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  filter: blur(9px);
+  transform: rotate(-45deg);
+  z-index: 2;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: rotateY(-12deg) rotateX(8deg) scale(1);
+  }
+  50% {
+    transform: rotateY(12deg) rotateX(-8deg) scale(1.12);
+  }
+}
+
+.glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: #f52c9160;
+  filter: blur(75px);
+  animation: glow 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes glow {
+  from { opacity: .35; transform: scale(.8); }
+  to { opacity: .8; transform: scale(1.2); }
+}
+
+.title {
+  margin-top: 20px;
+  font-size: clamp(34px, 9vw, 52px);
+  font-weight: 800;
+  letter-spacing: 8px;
+  background: linear-gradient(90deg, #fff, #ffb0db, #ff4e9d, #fff);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+  text-shadow: 0 0 30px #ff4c9b44;
+}
+
+@keyframes shine {
+  to { background-position: 250% center; }
+}
+
+.description {
+  margin-top: 17px;
+  color: #f7c8e4;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-align: center;
+  line-height: 2;
+  opacity: .85;
+}
+
+.love-button {
+  margin-top: 34px;
+  padding: 15px 40px;
+  border: 1px solid #ffffff55;
+  border-radius: 50px;
+  color: white;
+  font-size: 16px;
+  letter-spacing: 3px;
+  background: linear-gradient(110deg, #f34b98, #b32d89);
+  box-shadow: 0 0 25px #f54caa77, inset 0 1px 5px #ffffff55;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.love-button:active {
+  transform: scale(.92);
+}
+
+.footer {
+  position: absolute;
+  bottom: 5%;
+  font-size: 12px;
+  color: #d9a5ce;
+  letter-spacing: 3px;
+  opacity: .65;
+}
+
+.floating-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  animation: fly 2.5s ease-out forwards;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0,0) scale(.5) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x),-240px) scale(1.5) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+.message {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: #090817aa;
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  transition: .5s;
+}
+
+.message.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.message-card {
+  width: 100%;
+  max-width: 350px;
+  padding: 40px 22px;
+  text-align: center;
+  border: 1px solid #ff9ccc88;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#38132f,#1a102e);
+  box-shadow: 0 0 60px #ff3e9c66;
+  transform: scale(.7);
+  transition: .5s;
+}
+
+.message.show .message-card {
+  transform: scale(1);
+}
+
+.message-card .emoji {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+.message-card h2 {
+  color: #ffacd5;
+  font-size: 30px;
+  letter-spacing: 5px;
+}
+
+.message-card p {
+  margin-top: 20px;
+  color: #f7d9ec;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.close {
+  margin-top: 28px;
+  padding: 11px 30px;
+  border: 1px solid #ff9ccc88;
+  border-radius: 30px;
+  color: white;
+  background: #e83c8b;
+  cursor: pointer;
+}
+
+@media (max-height: 650px) {
+  .subtitle { top: 5%; }
+  .heart-stage { transform: scale(.75); margin: -15px 0; }
+  .title { margin-top: 0; }
+  .love-button { margin-top: 20px; }
+  .footer { bottom: 2%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="scene">
+  <div class="stars"></div>
+
+  <div class="subtitle">A LITTLE LOVE FOR YOU</div>
+
+  <div class="glow"></div>
+
+  <div class="heart-stage" id="heartStage">
+    <div class="heart-3d">
+      <div class="heart-shape">
+        <div class="heart-light"></div>
+      </div>
+    </div>
+  </div>
+
+  <h1 class="title">我喜欢你</h1>
+
+  <p class="description">
+    茫茫人海中，遇见你是我的幸运。<br>
+    愿所有温柔，都与你有关。
+  </p>
+
+  <button class="love-button" id="loveButton">
+    点击接收我的心意 ❤️
+  </button>
+
+  <div class="footer">MADE WITH LOVE · ❤️</div>
+</div>
+
+<div class="message" id="message">
+  <div class="message-card">
+    <div class="emoji">💗</div>
+    <h2>我喜欢你 陈洁</h2>
+    <p>
+      这颗心，送给特别的你。<br>
+      希望你能感受到我的心意。<br>
+      遇见你，真的很好。<br>
+      ❤️ 永远开心，永远幸福 ❤️
+    </p>
+    <button class="close" id="closeButton">收下啦 💕</button>
+  </div>
+</div>
+
+<script>
+/* 星空粒子 */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let width, height;
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  particles = Array.from({length:75},()=>({
+    x:Math.random()*width,
+    y:Math.random()*height,
+    size:Math.random()*2+0.5,
+    speed:Math.random()*0.5+0.15,
+    alpha:Math.random()
+  }));
+}
+
+function animate() {
+  ctx.clearRect(0,0,width,height);
+
+  particles.forEach(p=>{
+    p.y -= p.speed;
+    p.alpha += (Math.random()-.5)*.025;
+
+    if(p.y < 0) {
+      p.y = height;
+      p.x = Math.random()*width;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle = `rgba(255,190,225,${Math.max(.15,Math.min(1,p.alpha))})`;
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = "#ff6cae";
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize",resize);
+resize();
+animate();
+
+/* 爱心粒子爆炸 */
+function burst(x,y,count=25) {
+  const icons = ["❤️","💗","💕","✨","💖","💘"];
+
+  for(let i=0;i<count;i++) {
+    const heart = document.createElement("span");
+    heart.className = "floating-heart";
+    heart.textContent = icons[Math.floor(Math.random()*icons.length)];
+
+    heart.style.left = x+"px";
+    heart.style.top = y+"px";
+    heart.style.fontSize = (15+Math.random()*25)+"px";
+    heart.style.setProperty("--x",(Math.random()-.5)*300+"px");
+    heart.style.animationDuration = (1.5+Math.random()*1.5)+"s";
+
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3200);
+  }
+}
+
+/* 按钮告白 */
+const message = document.getElementById("message");
+
+document.getElementById("loveButton").addEventListener("click",e=>{
+  burst(window.innerWidth/2,window.innerHeight/2,65);
+  message.classList.add("show");
+});
+
+document.getElementById("closeButton").addEventListener("click",()=>{
+  message.classList.remove("show");
+  burst(window.innerWidth/2,window.innerHeight/2,30);
+});
+
+message.addEventListener("click",e=>{
+  if(e.target === message) {
+    message.classList.remove("show");
+  }
+});
+
+/* 点击爱心产生特效 */
+document.getElementById("heartStage").addEventListener("click",e=>{
+  burst(e.clientX,e.clientY,35);
+});
+
+/* 点击任意空白位置也有小爱心 */
+document.addEventListener("click",e=>{
+  if(e.target.tagName === "BUTTON" ||
+     e.target.closest(".heart-stage") ||
+     e.target.closest(".message")) return;
+
+  burst(e.clientX,e.clientY,8);
+});
+</script>
+
+</body>
+</html>
